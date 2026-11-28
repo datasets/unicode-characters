@@ -18,7 +18,7 @@
         "fields": [
           {
             "name": "Code value",
-            "type": "integer",
+            "type": "string",
             "format": "default"
           },
           {
@@ -98,11 +98,19 @@
       }
     }
   ],
-  "description": "UnicodeData.txt is a reference file from the Unicode Consortium containing metadata for every Unicode character, including code points, names, categories, and properties, used to support Unicode-compliant text processing.",
+  "description": "Character-property records derived from the Unicode Consortium's UnicodeData.txt, including hexadecimal code points, names or placeholders, general categories, and other properties. Some code-point ranges are represented by First/Last endpoint records rather than individual rows. A GitHub Action refreshes the data monthly.",
+  "upkeep": {"mode":"living","refresh":"monthly","workflow":".github/workflows/actions.yml"},
+  "status": "monitored",
+  "sources": [
+    {
+      "title": "Unicode Consortium — UnicodeData.txt",
+      "path": "https://www.unicode.org/Public/UNIDATA/UnicodeData.txt"
+    }
+  ],
   "collection": "reference-data",
   "licenses": [
     {
-      "name": "ODC-PDDL",
+      "name": "PDDL-1.0",
       "path": "http://opendatacommons.org/licenses/pddl/",
       "title": "Open Data Commons Public Domain Dedication and License"
     }
