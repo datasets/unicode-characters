@@ -1,5 +1,5 @@
 {
-  "name": "unicode-codes",
+  "name": "unicode-characters",
   "title": "Unicode Codes",
   "version": "0.1.0",
   "resources": [
@@ -99,7 +99,11 @@
     }
   ],
   "description": "Character-property records derived from the Unicode Consortium's UnicodeData.txt, including hexadecimal code points, names or placeholders, general categories, and other properties. Some code-point ranges are represented by First/Last endpoint records rather than individual rows. A GitHub Action refreshes the data monthly.",
-  "upkeep": {"mode":"living","refresh":"monthly","workflow":".github/workflows/actions.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
   "status": "monitored",
   "sources": [
     {
