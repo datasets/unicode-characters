@@ -1,6 +1,6 @@
 {
   "name": "unicode-characters",
-  "title": "Unicode Codes",
+  "title": "Unicode Character Properties",
   "version": "0.1.0",
   "resources": [
     {
@@ -98,7 +98,7 @@
       }
     }
   ],
-  "description": "Character-property records derived from the Unicode Consortium's UnicodeData.txt, including hexadecimal code points, names or placeholders, general categories, and other properties. Some code-point ranges are represented by First/Last endpoint records rather than individual rows. A GitHub Action refreshes the data monthly.",
+  "description": "Character-property records from the Unicode Consortium’s UnicodeData.txt: hexadecimal code points, names, categories and other fields. Some ranges use First/Last endpoint records rather than one row per code point. Refreshed monthly.",
   "upkeep": {
     "mode": "living",
     "refresh": "monthly",

@@ -1,3 +1,7 @@
+Character-property records from the Unicode Consortium’s UnicodeData.txt: hexadecimal code points, names, categories and other fields. Some ranges use First/Last endpoint records rather than one row per code point. Refreshed monthly.
+
+## Coverage and sources
+
 <a className="gh-badge" href="https://datahub.io/core/unicode-characters"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
 ## Description
