@@ -178,40 +178,6 @@
             "as": "label"
           }
         ],
-        "encoding": {
-          "y": {
-            "field": "Group",
-            "type": "nominal",
-            "sort": [
-              "Chinese, Japanese and Korean",
-              "Letters of other scripts",
-              "Korean Hangul syllables",
-              "Symbols and emoji",
-              "Accents and other marks",
-              "Numbers",
-              "Punctuation",
-              "Spaces and formatting"
-            ],
-            "axis": {
-              "title": null,
-              "labelLimit": 260
-            }
-          },
-          "x": {
-            "field": "characters",
-            "type": "quantitative",
-            "scale": {
-              "domain": [
-                0,
-                115000
-              ]
-            },
-            "axis": {
-              "title": "Characters",
-              "format": ",d"
-            }
-          }
-        },
         "layer": [
           {
             "mark": {
@@ -219,6 +185,50 @@
               "color": "#111827"
             },
             "encoding": {
+              "y": {
+                "field": "Group",
+                "type": "nominal",
+                "sort": [
+                  "Chinese, Japanese and Korean",
+                  "Letters of other scripts",
+                  "Korean Hangul syllables",
+                  "Symbols and emoji",
+                  "Accents and other marks",
+                  "Numbers",
+                  "Punctuation",
+                  "Spaces and formatting"
+                ],
+                "axis": {
+                  "title": null,
+                  "labelLimit": 260
+                },
+                "scale": {
+                  "domain": [
+                    "Chinese, Japanese and Korean",
+                    "Letters of other scripts",
+                    "Korean Hangul syllables",
+                    "Symbols and emoji",
+                    "Accents and other marks",
+                    "Numbers",
+                    "Punctuation",
+                    "Spaces and formatting"
+                  ]
+                }
+              },
+              "x": {
+                "field": "characters",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    115000
+                  ]
+                },
+                "axis": {
+                  "title": "Characters",
+                  "format": ",d"
+                }
+              },
               "tooltip": [
                 {
                   "field": "Group",
@@ -241,6 +251,50 @@
               "color": "#555"
             },
             "encoding": {
+              "y": {
+                "field": "Group",
+                "type": "nominal",
+                "sort": [
+                  "Chinese, Japanese and Korean",
+                  "Letters of other scripts",
+                  "Korean Hangul syllables",
+                  "Symbols and emoji",
+                  "Accents and other marks",
+                  "Numbers",
+                  "Punctuation",
+                  "Spaces and formatting"
+                ],
+                "axis": {
+                  "title": null,
+                  "labelLimit": 260
+                },
+                "scale": {
+                  "domain": [
+                    "Chinese, Japanese and Korean",
+                    "Letters of other scripts",
+                    "Korean Hangul syllables",
+                    "Symbols and emoji",
+                    "Accents and other marks",
+                    "Numbers",
+                    "Punctuation",
+                    "Spaces and formatting"
+                  ]
+                }
+              },
+              "x": {
+                "field": "characters",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    115000
+                  ]
+                },
+                "axis": {
+                  "title": "Characters",
+                  "format": ",d"
+                }
+              },
               "text": {
                 "field": "label"
               }
