@@ -182,10 +182,16 @@
           "y": {
             "field": "Group",
             "type": "nominal",
-            "sort": {
-              "field": "characters",
-              "order": "descending"
-            },
+            "sort": [
+              "Chinese, Japanese and Korean",
+              "Letters of other scripts",
+              "Korean Hangul syllables",
+              "Symbols and emoji",
+              "Accents and other marks",
+              "Numbers",
+              "Punctuation",
+              "Spaces and formatting"
+            ],
             "axis": {
               "title": null,
               "labelLimit": 260
