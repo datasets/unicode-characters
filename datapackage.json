@@ -174,7 +174,7 @@
             ]
           },
           {
-            "calculate": "datum.characters >= 1000 ? format(datum.characters / 1000, ',.0f') + ',000' : format(datum.characters, ',d')",
+            "calculate": "datum.characters >= 10000 ? format(round(datum.characters / 1000), ',d') + ',000' : datum.characters >= 1000 ? format(round(datum.characters / 100) * 100, ',d') : format(datum.characters, ',d')",
             "as": "label"
           }
         ],
@@ -182,7 +182,10 @@
           "y": {
             "field": "Group",
             "type": "nominal",
-            "sort": "-x",
+            "sort": {
+              "field": "characters",
+              "order": "descending"
+            },
             "axis": {
               "title": null,
               "labelLimit": 260
