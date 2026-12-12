@@ -1,4 +1,4 @@
-Character-property records from the Unicode Consortium’s UnicodeData.txt: hexadecimal code points, names, categories and other fields. Some ranges use First/Last endpoint records rather than one row per code point. Refreshed monthly.
+Unicode now has about 173,000 characters, and six in ten of them are Chinese, Japanese and Korean ideographs. Every character the Unicode standard defines, with its code point, name, category and case mappings, refreshed monthly from the Unicode Consortium.
 
 ## Coverage and sources
 

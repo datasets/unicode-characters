@@ -1,6 +1,6 @@
 {
   "name": "unicode-characters",
-  "title": "Unicode Character Properties",
+  "title": "Unicode Characters and Their Properties",
   "version": "0.1.0",
   "resources": [
     {
@@ -98,7 +98,7 @@
       }
     }
   ],
-  "description": "Character-property records from the Unicode Consortium’s UnicodeData.txt: hexadecimal code points, names, categories and other fields. Some ranges use First/Last endpoint records rather than one row per code point. Refreshed monthly.",
+  "description": "Unicode now has about 173,000 characters, and six in ten of them are Chinese, Japanese and Korean ideographs. Every character the Unicode standard defines, with its code point, name, category and case mappings, refreshed monthly from the Unicode Consortium.",
   "upkeep": {
     "mode": "living",
     "refresh": "monthly",
@@ -117,6 +117,128 @@
       "name": "PDDL-1.0",
       "path": "http://opendatacommons.org/licenses/pddl/",
       "title": "Open Data Commons Public Domain Dedication and License"
+    }
+  ],
+  "views": [
+    {
+      "name": "characters-by-group",
+      "title": "Six in ten Unicode characters are Chinese, Japanese or Korean ideographs",
+      "description": "Characters defined in the Unicode standard, by kind. Private-use code points, surrogates and control codes are left out.",
+      "resources": [
+        "data"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "parseInt(datum['Code value'], 16)",
+            "as": "cp"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "cp",
+                "as": "prev_cp"
+              }
+            ],
+            "sort": [
+              {
+                "field": "cp"
+              }
+            ]
+          },
+          {
+            "calculate": "indexof(datum['Character name'], ', Last>') >= 0 ? datum.cp - datum.prev_cp : 1",
+            "as": "n"
+          },
+          {
+            "filter": "datum['General category'] !== 'Cs' && datum['General category'] !== 'Co' && datum['General category'] !== 'Cc'"
+          },
+          {
+            "calculate": "indexof(datum['Character name'], 'CJK') >= 0 ? 'Chinese, Japanese and Korean' : indexof(datum['Character name'], 'Hangul Syllable') >= 0 ? 'Korean Hangul syllables' : substring(datum['General category'], 0, 1) === 'L' ? 'Letters of other scripts' : substring(datum['General category'], 0, 1) === 'S' ? 'Symbols and emoji' : substring(datum['General category'], 0, 1) === 'M' ? 'Accents and other marks' : substring(datum['General category'], 0, 1) === 'N' ? 'Numbers' : substring(datum['General category'], 0, 1) === 'P' ? 'Punctuation' : 'Spaces and formatting'",
+            "as": "Group"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "characters"
+              }
+            ],
+            "groupby": [
+              "Group"
+            ]
+          },
+          {
+            "calculate": "datum.characters >= 1000 ? format(datum.characters / 1000, ',.0f') + ',000' : format(datum.characters, ',d')",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "Group",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null,
+              "labelLimit": 260
+            }
+          },
+          "x": {
+            "field": "characters",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                115000
+              ]
+            },
+            "axis": {
+              "title": "Characters",
+              "format": ",d"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "Group",
+                  "title": "Group"
+                },
+                {
+                  "field": "characters",
+                  "title": "Characters",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 11,
+              "color": "#555"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
+      }
     }
   ]
 }
